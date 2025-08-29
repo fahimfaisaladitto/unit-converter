@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="main-card relative w-full max-w-md border rounded-2xl shadow-2xl p-8 fade-in">
+        
+        <!-- Controls: Dark Mode -->
+        <div class="absolute top-5 right-5">
+            <div>
+                <input type="checkbox" id="darkModeToggle" class="hidden"/>
+                <label for="darkModeToggle" class="toggle-bg w-14 h-8 rounded-full flex items-center p-1 cursor-pointer transition-colors">
+                    <span class="toggle-ball w-6 h-6 rounded-full shadow-md transform transition-transform duration-300 ease-in-out" id="toggleBall">
+                        <svg id="sunIcon" class="w-4 h-4 m-1 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <svg id="moonIcon" class="w-4 h-4 m-1 text-sky-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Icon and Header Text -->
+        <div class="text-center mb-6">
+             <div class="inline-block p-3 bg-black/5 rounded-full mb-4">
+                <!-- Unit Converter Icon -->
+                <svg class="w-10 h-10 accent-text" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                </svg>
+            </div>
+            <h1 class="text-2xl font-bold">Unit Converter</h1>
+            <p class="mt-1" style="color: var(--text-secondary);">Convert units seamlessly.</p>
+        </div>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block mb-2 text-sm font-medium" style="color: var(--text-secondary);">Category</label>
+                <select id="categorySelect" class="input-field w-full rounded-lg px-3 py-2"></select>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div class="flex-1">
+                    <label class="block mb-2 text-sm font-medium" style="color: var(--text-secondary);">From</label>
+                    <input type="number" id="fromValue" class="input-field w-full rounded-lg px-3 py-2" placeholder="0">
+                    <select id="fromUnit" class="input-field w-full rounded-lg px-3 py-2 mt-2"></select>
+                </div>
+                
+                <button id="swapBtn" class="p-3 rounded-full transition-transform transform hover:scale-110 mt-8" style="background-color: var(--input-bg);">
+                    <svg class="w-5 h-5" style="color: var(--text-secondary);" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                </button>
+
+                <div class="flex-1">
+                    <label class="block mb-2 text-sm font-medium" style="color: var(--text-secondary);">To</label>
+                    <input type="number" id="toValue" class="input-field w-full rounded-lg px-3 py-2" placeholder="0" readonly>
+                    <select id="toUnit" class="input-field w-full rounded-lg px-3 py-2 mt-2"></select>
+                </div>
+            </div>
+        </div>
+        <div class="mt-6 space-y-4">
+            <button id="calculateBtn" class="w-full text-white font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105" style="background-color: var(--accent-color);">Calculate</button>
+            <button id="clearBtn" class="w-full font-bold py-3 px-4 rounded-lg transition-transform transform hover:scale-105" style="background-color: var(--input-bg); color: var(--text-secondary);">Clear</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
